@@ -22,7 +22,7 @@ ZL={n:(c,limpa(m,60000 if n in('corpo','forminha') else 16000)) for n,(c,m) in Z
 for n,(c,m) in ZL.items(): T(m,ESC).export(f'{O}mascote_30cm_pecas/{n}__{NOMES[c]}.stl')
 for n,(c,m) in KL.items():
     if n!='_tudo': q=trimesh.Trimesh(m.vertices*EK,m.faces); q.export(f'{O}chaveiro_75mm_cores/{n}__{NOMES[c]}.stl')
-q=KL['_tudo'][1]; d=trimesh.Trimesh(q.vertices*EK,q.faces); d.apply_transform(trimesh.transformations.rotation_matrix(-np.pi/2,[1,0,0])); T(d,1).export(O+'chaveiro_75mm_uma_cor.stl')
+q=KL['_tudo'][1]; d=trimesh.Trimesh(q.vertices*EK,q.faces); d.apply_transform(trimesh.transformations.rotation_matrix(-np.pi/2,[1,0,0])); T(d,1).export(O+'chaveiro_75mm_uma_cor.stl'); g=trimesh.load(O+'chaveiro_75mm_uma_cor.stl'); g=max(g.split(only_watertight=False),key=lambda x:len(x.faces)); g=limpa(g,120000); assert g.is_watertight; g.export(O+'chaveiro_75mm_uma_cor.stl')
 tresmf(O+'Zeca_30cm_montado.3mf',ZL,ESC,'Zeca 30 cm'); KK={n:v for n,v in KL.items() if n!='_tudo'}
 KR={n:(c,(lambda q:(q.apply_transform(trimesh.transformations.rotation_matrix(-np.pi/2,[1,0,0])),q)[1])(m.copy())) for n,(c,m) in KK.items()}; tresmf(O+'Zeca_chaveiro_cores.3mf',KR,EK,'Zeca chaveiro')
 print('fechadas',all(m.is_watertight for _,m in ZL.values()),all(m.is_watertight for _,m in KL.values()),'pecas',len(ZL),'tri',sum(len(m.faces) for _,m in ZL.values()))
