@@ -28,12 +28,12 @@ function zeca(o){const {x=250,y=400,inc=0,esq=0,v=0,vy=0,chap=0,chapY=0,maoE,mao
  const LE=`${bE.s}${luva('mao_esquerda',maoE,bE.an+anE,tE,1)}`,LD=`${bD.s}${luva('mao_direita',maoD,bD.an+anD,tD,0)}`;
  return `<g id="zeca">${pE.s}${pD.s}${sapato('pe_esquerdo',peE,peE[3]||0,o.dir||1)}${sapato('pe_direito',peD,peD[3]||0,o.dir||1)}${frente=='D'?LE:LD}
  <g id="corpo" transform="translate(${P(x,y)}) rotate(${f(inc)}) scale(${w.toFixed(3)} ${h.toFixed(3)})">
- <clipPath id="cg"><path d="${gota}"/></clipPath><path d="${gota}" fill="${C.massa}"/><g clip-path="url(#cg)"><path d="M40-240C70-120 90-30 40 100H140V-240Z" transform="translate(${f(-v*16)} 0)" fill="${C.massaS}" opacity=".75"/><path d="M-22-176C-58-128-84-62-82-8" stroke="${C.massaL}" stroke-width="17" stroke-linecap="round" fill="none"/>${farelo.map(([a,b,r],i)=>`<path d="M${f(a+v*20)} ${b}q${r}-${r+2} ${r*2} 0" stroke="${i%3?C.massaS:C.massaL}" stroke-width="5" stroke-linecap="round" fill="none"/>`).join('')}</g>
- <path d="${gota}" fill="none" stroke="${I}" stroke-width="7.5" stroke-linejoin="round"/>
+ <g id="massa"><clipPath id="cg"><path d="${gota}"/></clipPath><path d="${gota}" fill="${C.massa}"/><g clip-path="url(#cg)"><path d="M40-240C70-120 90-30 40 100H140V-240Z" transform="translate(${f(-v*16)} 0)" fill="${C.massaS}" opacity=".75"/><path d="M-22-176C-58-128-84-62-82-8" stroke="${C.massaL}" stroke-width="17" stroke-linecap="round" fill="none"/>${farelo.map(([a,b,r],i)=>`<path d="M${f(a+v*20)} ${b}q${r}-${r+2} ${r*2} 0" stroke="${i%3?C.massaS:C.massaL}" stroke-width="5" stroke-linecap="round" fill="none"/>`).join('')}</g>
+ <path d="${gota}" fill="none" stroke="${I}" stroke-width="7.5" stroke-linejoin="round"/></g>
  <g id="forminha"><path d="M-106 22L-98 40L-86 28L-74 46L-60 33L-46 52L-31 37L-15 55L0 39L15 55L31 37L46 52L60 33L74 46L86 28L98 40L106 22C108 66 66 94 0 94C-66 94-108 66-106 22Z" fill="${C.papel}" stroke="${I}" stroke-width="6" stroke-linejoin="round"/><path d="M-74 50l12 28M-46 56l8 30M-15 59l3 32M15 59l-3 32M46 56l-8 30M74 50l-12 28" stroke="#d9c3a0" stroke-width="4" stroke-linecap="round"/></g>
- <g id="rosto" transform="translate(${f(fx)} ${f(fy)})"><ellipse cx="-62" cy="-22" rx="${f(15*k1)}" ry="10" fill="#f0573f" opacity=".5"/><ellipse cx="62" cy="-22" rx="${f(15*k2)}" ry="10" fill="#f0573f" opacity=".5"/>
+ <g id="rosto" transform="translate(${f(fx)} ${f(fy)})"><g id="bochechas"><ellipse cx="-62" cy="-22" rx="${f(15*k1)}" ry="10" fill="#f0573f" opacity=".5"/><ellipse cx="62" cy="-22" rx="${f(15*k2)}" ry="10" fill="#f0573f" opacity=".5"/></g>
  ${olho('olho_esquerdo',-25*(1-.10*Math.abs(v)),-72,19*k1,33,[v,vy],pis)}${olho('olho_direito',25*(1-.10*Math.abs(v)),-72,19*k2,33,[v,vy],pis)}
- <path d="M-46 ${f(-118-sob)}q18-${f(12+sob*.3)} 34 ${f(2-sob*.1)}M46 ${f(-118-sob*1.2)}q-18-${f(12+sob*.3)}-34 ${f(2-sob*.1)}" stroke="${I}" stroke-width="7" stroke-linecap="round" fill="none"/>
+ <path id="sobrancelhas" d="M-46 ${f(-118-sob)}q18-${f(12+sob*.3)} 34 ${f(2-sob*.1)}M46 ${f(-118-sob*1.2)}q-18-${f(12+sob*.3)}-34 ${f(2-sob*.1)}" stroke="${I}" stroke-width="7" stroke-linecap="round" fill="none"/>
  <ellipse id="nariz" cx="${f(v*10)}" cy="-40" rx="13" ry="10" fill="${C.massaS}" stroke="${I}" stroke-width="5"/><g id="boca">${bocas[boca](v*3,-14,1-.12*Math.abs(v))}</g></g>
  <g id="chapeu" transform="translate(${f(v*8)} ${f(-176-chapY)}) rotate(${f(-9+chap)})" stroke="${I}" stroke-width="6" stroke-linejoin="round"><ellipse cx="0" cy="4" rx="80" ry="17" fill="${C.palhaS}"/><path d="M-46 0C-48-28-44-46-38-48C-20-54 20-54 38-48C44-46 48-28 46 0C24 12-24 12-46 0Z" fill="${C.palha}"/><path d="M-47-16C-24-5 24-5 47-16L46 0C24 12-24 12-46 0Z" fill="${C.fita}"/><path d="M-30-38q14-5 24-5" stroke="#fff6d0" stroke-width="6" stroke-linecap="round" fill="none"/></g>
  </g>${frente=='D'?LD:LE}</g>`}
@@ -54,5 +54,5 @@ function folha(){const base=so(zeca({x:0,y:70,maoE:[0,0],maoD:[0,0],peE:[0,0],pe
  ['ri','sorri','o','torta'].forEach((b,i)=>o+=peca(240+i*120,140,110,70,`<g transform="translate(0 -16)">${bocas[b](0,0,.9)}</g>`,'boca_'+b));
  ['aberta','fecha','aponta'].forEach((b,i)=>o+=peca(240+i*120,245,110,90,`<g transform="translate(-24 0)">${luva('g',[0,0],0,b,0)}</g>`,'mao_'+b,.95));o+=peca(600,245,110,90,sapato('s',[-20,10],0),'sapato',.95);
  return `<svg viewBox="0 0 720 390" role="img" aria-label="Folha de peças do Zeca Coxinha">${o}</svg>`}
-self.ZECA={mov:MOV,folha,quadro:(n,t,v=0)=>`<ellipse cx="250" cy="580" rx="150" ry="10" fill="#1d1420" opacity=".16"/>`+MOV[n](((t%1)+1)%1,v),box:'-10 6 520 590'};
+self.ZECA={mov:MOV,folha,pose:zeca,quadro:(n,t,v=0)=>`<ellipse cx="250" cy="580" rx="150" ry="10" fill="#1d1420" opacity=".16"/>`+MOV[n](((t%1)+1)%1,v),box:'-10 6 520 590'};
 }
