@@ -2,6 +2,8 @@
 
 Portfólio de personagens em 2D e 3D, com dois jogos de navegador e um boneco 3D que segue o cursor. HTML, CSS e JavaScript, sem framework.
 
+**Site no ar:** https://walis-personagens.vercel.app
+
 ![Dragão de Papel](site/voo/capa.jpg)
 
 ## O que tem aqui
