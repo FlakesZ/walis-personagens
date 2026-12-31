@@ -1,0 +1,6 @@
+contato.js
+node_modules/
+.vercel/
+*.pkl
+__pycache__/
+.DS_Store
